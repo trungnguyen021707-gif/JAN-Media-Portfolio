@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAN Media Team | Floral Editorial Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+                    colors: { brand: { dark: '#01260E', light: '#F4F1EB', pink: '#F2A0B6', sage: '#A8B49E', olive: '#476048', sand: '#E9E1B5' } }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F4F1EB; color: #01260E; overflow-x: hidden; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); }
+        .dark-section { background-color: #01260E; color: #F4F1EB; position: relative; }
+        .dark-section::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; }
+        .title-huge { font-size: clamp(3.5rem, 13vw, 15rem); line-height: 0.85; letter-spacing: -0.03em; }
+        .title-large { font-size: clamp(2.75rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.02em; }
+        .text-outline { color: transparent; -webkit-text-stroke: 1px #01260E; }
+        .text-outline-light { color: transparent; -webkit-text-stroke: 1px #F4F1EB; }
+        .reveal-up { opacity: 0; transform: translateY(60px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-up.active { opacity: 1; transform: translateY(0); }
+        .float-slow { animation: float 8s ease-in-out infinite alternate; }
+        .float-medium { animation: float-rotate 12s ease-in-out infinite alternate; }
+        @keyframes float { 0% { transform: translateY(0px); } 100% { transform: translateY(-30px); } }
+        @keyframes float-rotate { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-20px) rotate(5deg); } }
+        .spin-slow { animation: spin 20s linear infinite; }
+        .ticker-wrapper { overflow: hidden; white-space: nowrap; display: flex; }
+        .ticker-content { display: inline-flex; animation: ticker 30s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .cursor-grab { cursor: grab; }
+        .cursor-grabbing { cursor: grabbing !important; }
+        ::selection { background-color: #F2A0B6; color: #01260E; }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-2 md:top-4 left-2 md:left-4 right-2 md:right-4 z-50 transition-all duration-300">
+        <div id="navbar-container" class="max-w-screen-2xl mx-auto bg-brand-light/60 backdrop-blur-xl border border-white/60 shadow-lg rounded-full px-5 py-3 md:py-4 flex justify-between items-center text-brand-dark transition-all duration-300">
+            <a href="#" class="font-serif font-bold text-lg md:text-2xl tracking-tighter uppercase leading-none hover:italic transition-all">JAN <br> MEDIA.</a>
+            <div class="hidden md:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="#about" class="hover:text-brand-pink transition-colors" data-i18n="nav_about">Về chúng tôi</a>
+                <a href="#services" class="hover:text-brand-pink transition-colors" data-i18n="nav_services">Dịch vụ</a>
+                <a href="#showcase" class="hover:text-brand-pink transition-colors" data-i18n="nav_showcase">Sản Phẩm</a>
+                <a href="#contact" class="hover:text-brand-pink transition-colors" data-i18n="nav_contact">Liên hệ</a>
+            </div>
+            <div class="flex gap-4 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <button onclick="setLang('vi')" id="btn-vi" class="border-b border-brand-dark pb-0.5 transition-all">VI</button>
+                <button onclick="setLang('en')" id="btn-en" class="opacity-50 hover:opacity-100 transition-all border-b border-transparent">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-brand-light">
+        <div class="absolute inset-0 flex flex-col justify-center items-center pointer-events-none z-0 px-4">
+            <h1 class="title-huge font-serif text-outline opacity-40 text-center w-full transform -translate-y-[8vh] md:-translate-y-[10vh]">JAN</h1>
+            <h1 class="title-huge font-serif text-outline opacity-40 text-center w-full">MEDIA</h1>
+            <h1 class="title-huge font-serif text-outline opacity-40 text-center w-full transform translate-y-[8vh] md:translate-y-[10vh]">TEAM.</h1>
+        </div>
+        <div class="absolute z-10 w-[85vw] md:w-[45vw] max-w-[700px] top-[55%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+            <img src="assets/art-1.png" class="w-full h-auto drop-shadow-[0_20px_40px_rgba(1,38,14,0.3)] md:drop-shadow-[0_30px_50px_rgba(1,38,14,0.3)] float-slow" alt="Hero Flower">
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-center items-center pointer-events-none z-20 px-4">
+            <h1 class="title-huge font-serif text-brand-dark text-center w-full drop-shadow-md transform -translate-y-[8vh] md:-translate-y-[10vh]" data-i18n="hero_word1">JAN</h1>
+            <h1 class="title-huge font-serif text-transparent text-center w-full select-none" data-i18n="hero_word2">MEDIA</h1>
+            <h1 class="title-huge font-serif text-brand-pink text-center w-full italic drop-shadow-md transform translate-y-[8vh] md:translate-y-[10vh]" data-i18n="hero_word3">TEAM.</h1>
+        </div>
+        <div class="absolute bottom-6 right-4 md:bottom-16 md:right-16 z-30 w-24 md:w-40 aspect-square spin-slow">
+            <svg viewBox="0 0 100 100" class="w-full h-full text-brand-dark fill-current overflow-visible">
+                <path id="circlePath" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
+                <text font-size="10.5" font-family="Space Grotesk" font-weight="bold" letter-spacing="0.1em" class="uppercase">
+                    <textPath href="#circlePath" startOffset="0%">• SOCIAL STRATEGY • TIKTOK GROWTH</textPath>
+                </text>
+            </svg>
+        </div>
+        <div class="absolute bottom-6 left-4 md:bottom-12 md:left-12 z-30 max-w-[200px] md:max-w-[280px] bg-brand-light/40 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-3 md:p-0 rounded-2xl md:rounded-none border border-white/20 md:border-transparent">
+            <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-pink mb-2 md:mb-3" data-i18n="hero_subtitle">Digital Agency</p>
+            <p class="text-xs md:text-sm font-light text-brand-dark/90 md:text-brand-dark/80 leading-relaxed" data-i18n="hero_desc">
+                Giải pháp truyền thông toàn diện. Bức tranh thương hiệu của bạn được vẽ bởi những nhà sáng tạo thế hệ mới.
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 md:py-32 bg-brand-sage relative overflow-hidden">
+        <div class="absolute -left-[30vw] md:-left-[10vw] top-[5vh] w-[80vw] md:w-[40vw] max-w-[550px] z-0 opacity-20 md:opacity-70 pointer-events-none transform -rotate-6">
+            <img src="assets/art-4.png" class="w-full h-auto drop-shadow-2xl float-medium" alt="About Flower">
+        </div>
+        <div class="max-w-screen-2xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 relative z-10">
+                <div class="md:col-span-6 md:col-start-2 flex flex-col justify-center reveal-up">
+                    <div class="text-[10px] uppercase font-bold tracking-[0.2em] text-brand-dark/80 mb-6" data-i18n="about_label">Triết lý sáng tạo</div>
+                    <h2 class="text-brand-dark font-serif text-4xl md:text-6xl italic leading-[1.1] mb-6 md:mb-8" data-i18n="mission_title">"Mỗi nội dung đều có một nhịp điệu riêng."</h2>
+                    <p class="text-brand-dark/90 font-light text-base md:text-lg mb-4 md:mb-6 leading-relaxed" data-i18n="about_desc_1">Trong một thế giới lướt quá nhanh, chúng tôi tạo ra những điểm dừng. JAN Media Team không sản xuất content công nghiệp, chúng tôi kiến tạo những giá trị nguyên bản.</p>
+                    <p class="text-brand-dark/90 font-light text-base md:text-lg leading-relaxed" data-i18n="about_desc_2">Chúng tôi giúp thương hiệu của bạn "nở rộ" đúng thời điểm, tiếp cận đúng người và biến sự chú ý thành tăng trưởng bền vững.</p>
+                    <div class="mt-8 md:mt-12 flex flex-col sm:flex-row gap-6 sm:gap-16 border-t border-brand-dark/20 pt-8">
+                        <div>
+                            <div class="font-serif text-5xl text-brand-dark mb-1">300+</div>
+                            <div class="text-[10px] uppercase tracking-widest font-bold text-brand-dark/80" data-i18n="stat_2">Video Sản Xuất</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-5xl text-brand-pink mb-1">5M+</div>
+                            <div class="text-[10px] uppercase tracking-widest font-bold text-brand-dark/80" data-i18n="stat_3">Lượt Xem</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-4 md:col-start-9 relative reveal-up delay-200 mt-12 md:mt-0">
+                    <div class="aspect-[3/4] w-full bg-[#E9E1B5] p-3 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-700">
+                        <img src="assets/art-0.jpg" class="w-full h-full object-cover grayscale-[10%]" alt="Workspace">
+                        <div class="absolute -bottom-6 -left-6 bg-brand-dark text-brand-light px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] shadow-xl">Est. 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOWCASE SECTION -->
+    <section id="showcase" class="py-20 md:py-32 bg-brand-light relative overflow-hidden border-t border-brand-dark/10">
+        <div class="absolute left-[-10vw] md:left-0 top-1/3 w-[50vw] md:w-[25vw] max-w-[400px] z-0 opacity-10 md:opacity-30 pointer-events-none transform rotate-12">
+            <img src="assets/art-4.png" class="w-full h-auto drop-shadow-xl float-slow" alt="Background Flower">
+        </div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 relative z-10">
+            <div class="text-center reveal-up">
+                <h2 class="title-large font-serif italic text-brand-dark" data-i18n="showcase_title">Featured Work.</h2>
+                <p class="text-brand-dark/70 text-xs tracking-[0.3em] uppercase font-bold mt-4 mb-10" data-i18n="showcase_subtitle">Những nhịp điệu chuyển đổi</p>
+            </div>
+        </div>
+
+        <!-- BĂNG CHUYỀN VIDEO & NÚT ĐIỀU HƯỚNG -->
+        <div class="relative w-full z-10 reveal-up group/carousel">
+            
+            <!-- Nút điều hướng Trái (Chỉ hiện trên PC khi rê chuột vào khu vực Video) -->
+            <button id="btn-prev-video" class="hidden md:flex opacity-0 group-hover/carousel:opacity-100 absolute top-1/2 -translate-y-1/2 left-4 lg:left-8 z-30 w-14 h-14 lg:w-16 lg:h-16 bg-white/40 hover:bg-white/80 backdrop-blur-md text-brand-dark rounded-full items-center justify-center text-xl shadow-[0_8px_32px_rgba(0,0,0,0.15)] border border-white/60 transition-all duration-300 transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-chevron-left pr-1"></i>
+            </button>
+            
+            <!-- Nút điều hướng Phải -->
+            <button id="btn-next-video" class="hidden md:flex opacity-0 group-hover/carousel:opacity-100 absolute top-1/2 -translate-y-1/2 right-4 lg:right-8 z-30 w-14 h-14 lg:w-16 lg:h-16 bg-white/40 hover:bg-white/80 backdrop-blur-md text-brand-dark rounded-full items-center justify-center text-xl shadow-[0_8px_32px_rgba(0,0,0,0.15)] border border-white/60 transition-all duration-300 transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-chevron-right pl-1"></i>
+            </button>
+
+            <!-- Khung trượt Video -->
+            <div id="video-wrapper" class="w-full overflow-x-auto hide-scrollbar cursor-grab py-10 md:py-16">
+                <div id="video-track" class="flex w-max transition-opacity duration-300 opacity-0">
+                    <!-- Javascript sẽ tự động gắn video vào đây -->
+                </div>
+            </div>
+        </div>
+
+        <!-- DANH SÁCH BỘ LỌC KÊNH NẰM DƯỚI -->
+        <div class="relative z-20 mt-8 md:mt-12 w-full reveal-up">
+            <div id="filter-buttons-container" class="flex overflow-x-auto hide-scrollbar gap-4 px-6 md:justify-center items-center py-4 w-full">
+                <!-- Javascript sẽ tự động gắn các nút kênh vào đây -->
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-brand-light relative border-t border-brand-dark/10" id="case-studies"><div class="max-w-6xl mx-auto px-6"><h2 class="font-serif italic text-5xl md:text-7xl mb-4" data-i18n="cases_title">Selected Projects.</h2><p class="text-brand-dark/75 text-base mb-10" data-i18n="cases_sub">Dự án JAN Media Team</p><div class="grid md:grid-cols-2 gap-6"><article class="bg-brand-dark text-brand-light rounded-[2rem] p-8 md:p-12 min-h-[240px] flex flex-col justify-between"><p class="uppercase text-sm tracking-widest text-brand-pink">Hospitality</p><h3 class="font-serif italic text-4xl md:text-5xl">Nhà Ở Hẻm</h3><p data-i18n="case_noh">Sản xuất nội dung truyền thông lưu trú · Hình ảnh · Video</p></article><article class="bg-brand-pink text-brand-dark rounded-[2rem] p-8 md:p-12 min-h-[240px] flex flex-col justify-between"><p class="uppercase text-sm tracking-widest">F&amp;B</p><h3 class="font-serif italic text-4xl md:text-5xl">Dehera Café</h3><p data-i18n="case_dehera">Sản xuất video, hình ảnh · Quản trị đa nền tảng</p></article></div><div class="mt-12 border-t border-brand-dark/20 pt-7"><h3 class="font-serif italic text-3xl mb-4" data-i18n="member_title">Kinh nghiệm thành viên</h3><div class="grid sm:grid-cols-2 gap-4"><a class="border border-brand-dark/20 rounded-2xl p-6 hover:bg-white/60" href="https://www.instagram.com/7days.vietnam/" target="_blank" rel="noopener"><span class="font-serif text-2xl">7Days Vietnam</span><p class="mt-2">Art Direction · Creator · Social Content</p></a><a class="border border-brand-dark/20 rounded-2xl p-6 hover:bg-white/60" href="https://www.instagram.com/livannah.sipsnbites/" target="_blank" rel="noopener"><span class="font-serif text-2xl">Livannah Sips &amp; Bites</span><p class="mt-2">Social Media</p></a></div></div></div></section>
+<!-- CORE VALUES -->
+    <section class="py-20 md:py-32 bg-brand-light relative overflow-hidden">
+        <div class="absolute right-[-20vw] md:right-[-10vw] bottom-[-5vh] w-[80vw] md:w-[50vw] max-w-[500px] z-0 opacity-10 md:opacity-50 pointer-events-none transform -rotate-12">
+            <img src="assets/art-2.png" class="w-full h-auto drop-shadow-2xl float-slow" alt="Hệ Giá Trị">
+        </div>
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-20 reveal-up border-b border-brand-dark/10 pb-6 md:pb-8 gap-4">
+                <h2 class="title-large font-serif text-brand-dark leading-none" data-i18n="core_title">Hệ Giá Trị.</h2>
+                <p class="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-pink max-w-xs md:text-right" data-i18n="core_subtitle">Bảng màu tạo nên sự khác biệt.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="reveal-up group">
+                    <div class="aspect-auto md:aspect-[2/3] bg-brand-pink flex flex-col justify-between p-6 md:p-8 shadow-xl transform group-hover:-translate-y-4 transition-transform duration-500">
+                        <div class="w-10 h-10 rounded-full bg-brand-dark mt-4 md:mt-8 shadow-inner mb-12 md:mb-0"></div>
+                        <div>
+                            <div class="text-[10px] font-bold tracking-widest uppercase text-brand-dark/70 mb-2">01</div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-brand-dark mb-2 md:mb-3" data-i18n="cv1_title">Hiệu Quả</h3>
+                            <p class="text-sm text-brand-dark/90 font-medium" data-i18n="cv1_desc">Tập trung vào chuyển đổi và doanh thu.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up delay-100 group">
+                    <div class="aspect-auto md:aspect-[2/3] bg-brand-olive flex flex-col justify-between p-6 md:p-8 shadow-xl transform group-hover:-translate-y-4 transition-transform duration-500 md:translate-y-12">
+                        <div class="w-10 h-10 rounded-full bg-brand-sand mt-4 md:mt-8 shadow-inner mb-12 md:mb-0"></div>
+                        <div>
+                            <div class="text-[10px] font-bold tracking-widest uppercase text-brand-light/70 mb-2">02</div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-brand-light mb-2 md:mb-3" data-i18n="cv2_title">Sáng Tạo</h3>
+                            <p class="text-sm text-brand-light/90 font-light" data-i18n="cv2_desc">Kể câu chuyện thương hiệu độc bản.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up delay-200 group">
+                    <div class="aspect-auto md:aspect-[2/3] bg-brand-sand flex flex-col justify-between p-6 md:p-8 shadow-xl transform group-hover:-translate-y-4 transition-transform duration-500">
+                        <div class="w-10 h-10 rounded-full bg-brand-pink mt-4 md:mt-8 shadow-inner mb-12 md:mb-0"></div>
+                        <div>
+                            <div class="text-[10px] font-bold tracking-widest uppercase text-brand-dark/70 mb-2">03</div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-brand-dark mb-2 md:mb-3" data-i18n="cv3_title">Chiến Lược</h3>
+                            <p class="text-sm text-brand-dark/90 font-medium" data-i18n="cv3_desc">Định hướng nội dung dựa trên data.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up delay-300 group">
+                    <div class="aspect-auto md:aspect-[2/3] bg-brand-dark flex flex-col justify-between p-6 md:p-8 shadow-xl transform group-hover:-translate-y-4 transition-transform duration-500 md:translate-y-12">
+                        <div class="w-10 h-10 rounded-full bg-brand-sage mt-4 md:mt-8 shadow-inner mb-12 md:mb-0"></div>
+                        <div>
+                            <div class="text-[10px] font-bold tracking-widest uppercase text-brand-light/70 mb-2">04</div>
+                            <h3 class="font-serif text-2xl md:text-3xl text-brand-light mb-2 md:mb-3" data-i18n="cv4_title">Đồng Hành</h3>
+                            <p class="text-sm text-brand-light/90 font-light" data-i18n="cv4_desc">Sát cánh như một team in-house.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="contact" class="dark-section pt-32 md:pt-40 pb-12 overflow-hidden flex flex-col justify-between min-h-[70vh] md:min-h-[85vh] relative">
+        <div class="absolute left-[-20vw] md:left-[-5vw] bottom-[15vh] md:bottom-[10vh] w-[80vw] md:w-[50vw] max-w-[600px] z-10 opacity-30 md:opacity-100 pointer-events-none transform rotate-12">
+            <img src="assets/art-3.png" class="w-full h-auto drop-shadow-2xl float-medium" alt="Footer Flower">
+        </div>
+        <div class="max-w-screen-2xl mx-auto px-6 w-full text-center relative z-20">
+            <h2 class="title-huge font-display font-black text-outline-light uppercase leading-[0.9] md:leading-[0.8] mb-8 md:mb-12 pointer-events-none" data-i18n="contact_title">
+                LET'S <br> <span class="italic text-brand-pink text-outline-none drop-shadow-lg font-serif font-normal">CREATE.</span>
+            </h2>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 md:gap-20 mt-8 md:mt-16 bg-brand-dark/70 backdrop-blur-md p-6 rounded-3xl inline-flex mx-auto border border-brand-light/10">
+                <a href="mailto:contact@janmedia.vn" class="text-brand-light text-lg md:text-2xl font-serif italic hover:text-brand-pink transition-colors flex items-center gap-3 md:gap-4">
+                    <i class="fa-regular fa-envelope"></i> hello@janmedia.vn
+                </a>
+                <a href="mailto:contact@janmedia.vn" class="text-brand-light text-lg md:text-2xl font-serif italic hover:text-brand-sage transition-colors flex items-center gap-3 md:gap-4">
+                    <i class="fa-brands fa-whatsapp"></i> Email liên hệ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS CORE -->
+    <script>
+        // ==============================================================================
+        // ====== LIÊN KẾT GOOGLE SHEETS (DÁN LINK CSV CỦA BẠN VÀO 2 DÒNG DƯỚI ĐÂY) =====
+        // ==============================================================================
+        
+        const LINK_CSV_KENH = "";
+        const LINK_CSV_VIDEO = "";
+
+        // ==============================================================================
+        // ================= BẢO HIỂM NỘI DUNG (DỮ LIỆU DỰ PHÒNG MẶC ĐỊNH) ==============
+        // ==============================================================================
+
+        let DANH_SACH_KENH = [{"id": "unite_Living", "ten_kenh": "Unite Living", "so_lieu": "12K Followers • 105K Tim", "logo": "assets/logo-0.png", "link_kenh": "https://vt.tiktok.com/ZSHFxke8G/"}, {"id": "unite_staycation", "ten_kenh": "Unite Staycation", "so_lieu": "45K Followers • 2.1M Tim", "logo": "assets/logo-1.jpg", "link_kenh": ""}, {"id": "yen_homestay", "ten_kenh": "Yên Homestay", "so_lieu": "2.5K Followers • 265.9k Tim", "logo": "assets/logo-2.jpg", "link_kenh": "https://www.tiktok.com/@yen.homestaysaigon"}, {"id": "bomsister_vn", "ten_kenh": "bomsister.vn", "so_lieu": "43,8 Followers • 56k Tim", "logo": "assets/logo-3.jpg", "link_kenh": "https://www.instagram.com/bomsister.vn?igsh=cWhic2djazIyYXdw"}];
+
+        let DANH_SACH_VIDEO = [{"thuoc_kenh_id": "unite_Living", "link_goc": "https://vt.tiktok.com/ZSHFxke8G/", "ten_hien_thi": "@unite_Living", "nen_tang": "tiktok", "logo": "assets/logo-0.png", "poster": "assets/work-0.jpg"}, {"thuoc_kenh_id": "unite_Living", "link_goc": "https://vt.tiktok.com/ZSHF9EnV8/", "ten_hien_thi": "@unite_Living", "nen_tang": "tiktok", "logo": "assets/logo-0.png", "poster": "assets/work-1.jpg"}, {"thuoc_kenh_id": "unite_Living", "link_goc": "https://vt.tiktok.com/ZSHF9obNg/", "ten_hien_thi": "@unite_Living", "nen_tang": "tiktok", "logo": "assets/logo-0.png", "poster": "assets/work-2.jpg"}, {"thuoc_kenh_id": "unite_staycation", "link_goc": "https://www.instagram.com/reel/DVyPBHWkfKy/", "ten_hien_thi": "@unite_staycation", "nen_tang": "instagram", "logo": "assets/logo-1.jpg", "poster": "assets/work-3.jpg"}, {"thuoc_kenh_id": "unite_staycation", "link_goc": "https://www.instagram.com/reel/DWRLUBOkV02/", "ten_hien_thi": "@unite_staycation", "nen_tang": "instagram", "logo": "assets/logo-1.jpg", "poster": "assets/work-4.jpg"}, {"thuoc_kenh_id": "bomsister_vn", "link_goc": "https://www.instagram.com/reel/DKbmN69MVof/?igsh=MXBiOTJuZzd0NGQxNQ==", "ten_hien_thi": "@bomsister_vn", "nen_tang": "instagram", "logo": "assets/logo-3.jpg", "poster": "assets/work-5.jpg"}];
+
+        function parseCSV(str) {
+            const arr = []; let quote = false;
+            for (let row = 0, col = 0, c = 0; c < str.length; c++) {
+                let cc = str[c], nc = str[c+1];
+                arr[row] = arr[row] || []; arr[row][col] = arr[row][col] || '';
+                if (cc == '"' && quote && nc == '"') { arr[row][col] += cc; ++c; continue; }
+                if (cc == '"') { quote = !quote; continue; }
+                if (cc == ',' && !quote) { ++col; continue; }
+                if (cc == '\r' && nc == '\n' && !quote) { ++row; col = 0; ++c; continue; }
+                if (cc == '\n' && !quote) { ++row; col = 0; continue; }
+                if (cc == '\r' && !quote) { ++row; col = 0; continue; }
+                arr[row][col] += cc;
+            }
+            return arr;
+        }
+
+        function csvToObject(csvArray) {
+            if(!csvArray || csvArray.length <= 1) return [];
+            const headers = csvArray[0].map(header => header.trim());
+            const result = [];
+            for (let i = 1; i < csvArray.length; i++) {
+                if (csvArray[i].length <= 1 && csvArray[i][0] === '') continue;
+                const obj = {};
+                for (let j = 0; j < headers.length; j++) {
+                    obj[headers[j]] = csvArray[i][j] ? csvArray[i][j].trim() : "";
+                }
+                result.push(obj);
+            }
+            return result;
+        }
+
+        const PLATFORM_CONFIG = {
+            "tiktok": { icon: "fa-brands fa-tiktok", name: "TikTok" },
+            "instagram": { icon: "fa-brands fa-instagram", name: "Instagram" },
+            "facebook": { icon: "fa-brands fa-facebook-f", name: "Facebook" }
+        };
+
+        function generateDatabaseItems() {
+            return DANH_SACH_VIDEO.map((video, index) => {
+                const rotateClasses = ["rotate-[-3deg]", "rotate-[4deg]", "rotate-[-2deg]", "rotate-[3deg]", "rotate-[-4deg]"];
+                const translateClasses = ["md:-translate-y-8", "md:translate-y-8", "md:-translate-y-4", "md:translate-y-6", "md:-translate-y-6"];
+                const rClass = rotateClasses[index % rotateClasses.length];
+                const tClass = translateClasses[index % translateClasses.length];
+                
+                let nenTangKey = video.nen_tang ? video.nen_tang.toLowerCase() : "tiktok";
+                const platform = PLATFORM_CONFIG[nenTangKey] || PLATFORM_CONFIG["tiktok"];
+
+                // TỰ ĐỘNG LẤY ẢNH BÌA TỪ CLOUDINARY (Biến mp4 thành jpg)
+                let posterAttr = "";
+                if (video.file_video && video.file_video.includes('cloudinary.com')) {
+                    let posterUrl = video.file_video.replace('.mp4', '.jpg').replace('f_mp4', 'f_jpg');
+                    posterAttr = `poster="${posterUrl}"`;
+                }
+
+                const a = document.createElement('a');
+                a.href = video.link_goc || "#"; a.target = "_blank"; a.rel = "noopener noreferrer"; a.draggable = false;
+                a.className = `video-item block w-[85vw] sm:w-[400px] lg:w-[450px] xl:w-[500px] shrink-0 relative aspect-[9/16] rounded-[2rem] overflow-hidden shadow-2xl transform-gpu ${rClass} ${tClass} hover:rotate-0 hover:scale-[1.02] active:scale-[0.97] transition-all duration-500 group [mask-image:-webkit-radial-gradient(white,black)] cursor-pointer select-none bg-brand-dark/10`;
+                a.setAttribute('data-category', video.thuoc_kenh_id);
+
+                // THAY ĐỔI LỚN: Đổi src thành data-src, thêm preload="none" và poster
+                a.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent z-10 pointer-events-none rounded-[2rem] transition-opacity duration-500 group-hover:opacity-90"></div>
+                    
+                    <div class="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-white/20 backdrop-blur-md text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-[0_0_30px_rgba(255,255,255,0.3)] transform scale-50 group-hover:scale-100 transition-transform duration-500 border border-white/50">
+                            <i class="${platform.icon} ${platform.name === 'TikTok' ? 'ml-1 fa-play' : ''}"></i>
+                        </div>
+                    </div>
+                    
+                    <img src="${video.poster}" alt="${video.ten_hien_thi}" loading="lazy" class="w-full h-full object-cover rounded-[2rem] pointer-events-none transition-opacity duration-500" />
+                    
+                    <div class="absolute bottom-6 left-6 z-20 flex items-center gap-3 bg-white/10 backdrop-blur-md p-2 pr-4 rounded-full border border-white/20 group-hover:bg-white/30 group-hover:border-white/50 transition-all pointer-events-none">
+                        <img src="${video.logo}" draggable="false" class="w-10 h-10 rounded-full object-cover border border-white/50 shadow-md" alt="Logo">
+                        <div class="text-white">
+                            <div class="text-[10px] uppercase font-bold tracking-widest leading-none drop-shadow-md">${video.ten_hien_thi}</div>
+                            <div class="text-xs font-light drop-shadow-md"><i class="${platform.icon} text-brand-pink"></i> ${platform.name}</div>
+                        </div>
+                    </div>
+                `;
+                return a;
+            });
+        }
+
+        function renderFilterButtons() {
+            const container = document.getElementById('filter-buttons-container');
+            container.innerHTML = ''; 
+            
+            const btnAll = document.createElement('button');
+            btnAll.className = 'filter-btn active-filter shrink-0 bg-brand-dark text-brand-light px-8 py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all shadow-lg transform hover:-translate-y-1';
+            btnAll.setAttribute('data-filter', 'all'); btnAll.innerText = 'Tất cả';
+            container.appendChild(btnAll);
+
+            DANH_SACH_KENH.forEach(kenh => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex items-center gap-2 shrink-0';
+
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn bg-white/60 backdrop-blur-sm text-brand-dark/80 hover:bg-white hover:text-brand-dark pr-6 pl-2 py-2 rounded-full flex items-center gap-3 transition-all border border-brand-dark/10 shadow-sm transform hover:-translate-y-1';
+                btn.setAttribute('data-filter', kenh.id);
+                btn.innerHTML = `
+                    <img src="${kenh.logo}" class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm">
+                    <div class="text-left">
+                        <div class="text-[10px] md:text-xs uppercase font-bold tracking-widest">${kenh.ten_kenh}</div>
+                        <div class="text-[9px] font-medium opacity-70">${kenh.so_lieu}</div>
+                    </div>
+                `;
+                wrapper.appendChild(btn);
+
+                // Thêm nút Mở Kênh (chỉ hiện khi trong Google Sheets có điền link_kenh)
+                if (kenh.link_kenh) {
+                    const linkBtn = document.createElement('a');
+                    linkBtn.href = kenh.link_kenh;
+                    linkBtn.target = '_blank';
+                    linkBtn.title = 'Đến trang gốc';
+                    linkBtn.className = 'w-10 h-10 md:w-[46px] md:h-[46px] flex items-center justify-center rounded-full bg-white/60 text-brand-dark/70 hover:bg-brand-pink hover:text-white transition-all shadow-sm border border-brand-dark/10 transform hover:-translate-y-1';
+                    linkBtn.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square text-xs md:text-sm"></i>';
+                    wrapper.appendChild(linkBtn);
+                }
+
+                container.appendChild(wrapper);
+            });
+        }
+
+        async function initPortfolio() {
+            try {
+                if (LINK_CSV_KENH.startsWith("http") && LINK_CSV_VIDEO.startsWith("http")) {
+                    console.log("🔄 Đang thử kết nối với Google Sheets...");
+                    const [resKenh, resVideo] = await Promise.all([ fetch(LINK_CSV_KENH), fetch(LINK_CSV_VIDEO) ]);
+
+                    if(resKenh.ok && resVideo.ok) {
+                        const csvKenh = await resKenh.text(); const csvVideo = await resVideo.text();
+                        const parsedKenh = csvToObject(parseCSV(csvKenh)); const parsedVideo = csvToObject(parseCSV(csvVideo));
+
+                        if(parsedKenh.length > 0 && parsedVideo.length > 0) {
+                            DANH_SACH_KENH = parsedKenh; DANH_SACH_VIDEO = parsedVideo;
+                            console.log("%c✅ KẾT NỐI GOOGLE SHEETS THÀNH CÔNG! Đã lấy dữ liệu mới nhất.", "color: #00ff00; font-weight: bold; font-size: 14px;");
+                        } else { console.warn("⚠️ Google Sheets bị trống. Sử dụng dữ liệu dự phòng."); }
+                    } else { console.error("❌ Link CSV bị lỗi. Sử dụng dữ liệu dự phòng."); }
+                } else { console.warn("⚠️ Bạn chưa dán Link Google Sheets vào code. Web đang dùng data dự phòng."); }
+            } catch (error) { console.error("❌ Không thể kết nối tới Google Sheets. Sử dụng dữ liệu dự phòng.", error); }
+
+            renderFilterButtons();
+            const databaseItems = generateDatabaseItems();
+
+            const wrapper = document.getElementById('video-wrapper');
+            const track = document.getElementById('video-track');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Xử lý 2 nút mũi tên
+            const btnPrev = document.getElementById('btn-prev-video');
+            const btnNext = document.getElementById('btn-next-video');
+
+            let isDown = false; let startX; let startY; let scrollLeft;
+            let isDraggingClick = false; let autoScrollId; let isHovered = false; let isScrollingVertically = false;
+
+            let currentFilter = sessionStorage.getItem('portfolio_filter') || 'all';
+            let savedScroll = sessionStorage.getItem('portfolio_scroll') || 0;
+
+            if(btnPrev && btnNext) {
+                btnPrev.addEventListener('click', () => { 
+                    const scrollAmt = window.innerWidth > 1024 ? 500 : 400;
+                    wrapper.scrollBy({ left: -scrollAmt, behavior: 'smooth' }); 
+                });
+                btnNext.addEventListener('click', () => { 
+                    const scrollAmt = window.innerWidth > 1024 ? 500 : 400;
+                    wrapper.scrollBy({ left: scrollAmt, behavior: 'smooth' }); 
+                });
+                // Tạm ngưng lướt tự động khi rê chuột vào nút
+                btnPrev.addEventListener('mouseenter', () => isHovered = true);
+                btnPrev.addEventListener('mouseleave', () => isHovered = false);
+                btnNext.addEventListener('mouseenter', () => isHovered = true);
+                btnNext.addEventListener('mouseleave', () => isHovered = false);
+            }
+
+            function setupLoop(filterType, initialScroll = 0) {
+                track.innerHTML = ''; cancelAnimationFrame(autoScrollId);
+                const filtered = filterType === 'all' ? databaseItems : databaseItems.filter(item => item.getAttribute('data-category') === filterType);
+                if(filtered.length === 0) { track.innerHTML = '<div class="min-w-[90vw] px-8 py-12 text-center font-serif italic text-2xl">Xem thêm sản phẩm trên kênh gốc / View more on the original channel.</div>'; track.classList.remove('opacity-0'); return; }
+
+                for(let i = 0; i < 4; i++) {
+                    const setDiv = document.createElement('div');
+                    setDiv.className = "flex gap-6 md:gap-16 items-center px-3 md:px-8";
+                    filtered.forEach(item => {
+                        const clone = item.cloneNode(true);
+                        setDiv.appendChild(clone);
+                    });
+                    track.appendChild(setDiv);
+                }
+                
+                // NÂNG CẤP MẮT THẦN: CHỈ TẢI VIDEO KHI LƯỚT TỚI (LAZY LOAD)
+                if (!window.videoObserver) {
+                    window.videoObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            const vid = entry.target;
+                            if (entry.isIntersecting) {
+                                // 1. Nếu video chưa có nguồn (src) thì mới bắt đầu gắn link vào tải
+                                if (!vid.src && vid.dataset.src) {
+                                    vid.src = vid.dataset.src;
+                                    vid.load();
+                                }
+                                // 2. Ép tắt tiếng lần nữa cho chắc ăn trên iOS
+                                vid.muted = true; 
+                                // 3. Phát video
+                                const playPromise = vid.play();
+                                if (playPromise !== undefined) {
+                                    playPromise.catch(() => {
+                                        // Zalo chặn Autoplay sẽ rơi vào đây, nhưng nhờ có Poster nên không bị trắng màn hình!
+                                        console.log("Trình duyệt (Zalo/Safari) tạm ngắt Autoplay");
+                                    });
+                                }
+                            } else {
+                                vid.pause(); // Khuất màn hình thì Pause
+                            }
+                        });
+                    }, { root: wrapper, threshold: 0.1 }); 
+                }
+
+                const allVideos = track.querySelectorAll('video');
+                allVideos.forEach(vid => {
+                    vid.muted = true; 
+                    window.videoObserver.observe(vid);
+                });
+
+                setTimeout(() => {
+                    track.classList.remove('opacity-0');
+                    const firstSet = track.children[0];
+                    // Nếu là lần đầu load (chưa có cuộn), tự dời thanh cuộn sang Set thứ 2 để bấm nút lùi trái không bị kẹt
+                    if (firstSet && parseFloat(initialScroll) === 0) {
+                        wrapper.scrollLeft = firstSet.offsetWidth;
+                    } else {
+                        wrapper.scrollLeft = parseFloat(initialScroll); 
+                    }
+                    startAutoScroll();
+                }, 100);
+            }
+
+            function startAutoScroll() {
+                const firstSet = track.children[0];
+                if(firstSet) {
+                    // Cải tiến kiểm tra hai chiều cho nút bấm: Lướt quá sang trái hoặc phải thì tự nhảy lại
+                    if (wrapper.scrollLeft >= firstSet.offsetWidth * 3) {
+                        wrapper.scrollLeft -= firstSet.offsetWidth;
+                    } else if (wrapper.scrollLeft <= 0) {
+                        wrapper.scrollLeft += firstSet.offsetWidth;
+                    }
+                }
+
+                if(!isDown && !isHovered) {
+                    wrapper.scrollLeft += 1.2; 
+                }
+                autoScrollId = requestAnimationFrame(startAutoScroll);
+            }
+
+            wrapper.addEventListener('mouseenter', () => isHovered = true);
+            wrapper.addEventListener('mouseleave', () => isHovered = false);
+
+            const startDrag = (x, y) => {
+                isDown = true; isDraggingClick = false; isScrollingVertically = false;
+                wrapper.classList.add('cursor-grabbing');
+                startX = x - wrapper.offsetLeft; startY = y; scrollLeft = wrapper.scrollLeft;
+            };
+            const endDrag = () => { isDown = false; isScrollingVertically = false; wrapper.classList.remove('cursor-grabbing'); };
+            const moveDrag = (x, y, e) => {
+                if (!isDown || isScrollingVertically) return;
+                const diffX = (x - wrapper.offsetLeft) - startX; const diffY = y - startY;
+                if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 5) { isScrollingVertically = true; return; }
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 5) { if(e.cancelable) e.preventDefault(); isDraggingClick = true; }
+                if (isDraggingClick) wrapper.scrollLeft = scrollLeft - (diffX * 1.5);
+            };
+
+            wrapper.addEventListener('mousedown', (e) => startDrag(e.pageX, e.pageY)); window.addEventListener('mouseup', endDrag); wrapper.addEventListener('mousemove', (e) => moveDrag(e.pageX, e.pageY, e));
+            wrapper.addEventListener('touchstart', (e) => startDrag(e.touches[0].pageX, e.touches[0].pageY), {passive: true}); window.addEventListener('touchend', endDrag); wrapper.addEventListener('touchmove', (e) => moveDrag(e.touches[0].pageX, e.touches[0].pageY, e), {passive: false});
+
+            wrapper.addEventListener('click', (e) => {
+                if(isDraggingClick) { e.preventDefault(); e.stopPropagation(); }
+                else { sessionStorage.setItem('portfolio_scroll', wrapper.scrollLeft); sessionStorage.setItem('portfolio_filter', currentFilter); }
+            }, true);
+
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { sessionStorage.setItem('portfolio_scroll', wrapper.scrollLeft); sessionStorage.setItem('portfolio_filter', currentFilter); } });
+            window.addEventListener('pageshow', (event) => { if (event.persisted) wrapper.scrollLeft = sessionStorage.getItem('portfolio_scroll') || wrapper.scrollLeft; });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    track.classList.add('opacity-0');
+                    setTimeout(() => {
+                        filterBtns.forEach(b => { b.classList.remove('active-filter', 'bg-brand-dark', 'text-brand-light'); b.classList.add('bg-white/60', 'text-brand-dark/80'); });
+                        btn.classList.add('active-filter', 'bg-brand-dark', 'text-brand-light'); btn.classList.remove('bg-white/60', 'text-brand-dark/80');
+                        currentFilter = btn.getAttribute('data-filter');
+                        sessionStorage.setItem('portfolio_filter', currentFilter); sessionStorage.setItem('portfolio_scroll', 0);
+                        setupLoop(currentFilter, 0);
+                    }, 300);
+                });
+            });
+
+            filterBtns.forEach(btn => {
+                if(btn.getAttribute('data-filter') === currentFilter) { btn.classList.add('active-filter', 'bg-brand-dark', 'text-brand-light'); btn.classList.remove('bg-white/60', 'text-brand-dark/80'); } 
+                else { btn.classList.remove('active-filter', 'bg-brand-dark', 'text-brand-light'); btn.classList.add('bg-white/60', 'text-brand-dark/80'); }
+            });
+
+            setupLoop(currentFilter, savedScroll);
+        }
+
+        document.addEventListener('DOMContentLoaded', initPortfolio);
+
+        // HÀM REVEAL LÚC CUỘN TRANG
+        function reveal() { var reveals = document.querySelectorAll(".reveal-up"); for (var i = 0; i < reveals.length; i++) { var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top; if (elementTop < windowHeight - 100) reveals[i].classList.add("active"); } }
+        window.addEventListener("scroll", reveal); setTimeout(reveal, 100); 
+
+        // NAVBAR ĐỔI MÀU
+        const navbarContainer = document.getElementById('navbar-container');
+        window.addEventListener('scroll', () => { if (window.scrollY > 50) { navbarContainer.classList.remove('py-3', 'md:py-4', 'bg-brand-light/60'); navbarContainer.classList.add('py-2', 'md:py-3', 'bg-brand-light/80', 'shadow-xl'); } else { navbarContainer.classList.add('py-3', 'md:py-4', 'bg-brand-light/60'); navbarContainer.classList.remove('py-2', 'md:py-3', 'bg-brand-light/80', 'shadow-xl'); } });
+
+        // NGÔN NGỮ
+        const translations = {
+            vi: { cases_title: "Selected Projects.", cases_sub: "Dự án JAN Media Team", case_noh: "Sản xuất nội dung truyền thông lưu trú · Hình ảnh · Video", case_dehera: "Sản xuất video, hình ảnh · Quản trị đa nền tảng", member_title: "Kinh nghiệm thành viên", nav_about: "Về chúng tôi", nav_services: "Dịch vụ", nav_showcase: "Sản phẩm", nav_contact: "Liên hệ", hero_word1: "JAN", hero_word2: "MEDIA", hero_word3: "TEAM.", hero_subtitle: "Digital Agency", hero_desc: "Giải pháp truyền thông toàn diện. Bức tranh thương hiệu của bạn được vẽ bởi những nhà sáng tạo thế hệ mới.", about_label: "Triết lý sáng tạo", mission_title: "\"Mỗi nội dung đều có một nhịp điệu riêng.\"", about_desc_1: "Trong một thế giới lướt quá nhanh, chúng tôi tạo ra những điểm dừng. JAN Media Team không sản xuất content công nghiệp, chúng tôi kiến tạo những giá trị nguyên bản.", about_desc_2: "Chúng tôi giúp thương hiệu của bạn \"nở rộ\" đúng thời điểm, tiếp cận đúng người và biến sự chú ý thành tăng trưởng bền vững.", stat_2: "Video Sản Xuất", stat_3: "Lượt Xem", showcase_title: "Featured Work.", showcase_subtitle: "Những nhịp điệu chuyển đổi", core_title: "Hệ Giá Trị.", core_subtitle: "Bảng màu tạo nên sự khác biệt.", cv1_title: "Hiệu Quả", cv1_desc: "Tập trung vào tỷ lệ chuyển đổi và doanh thu.", cv2_title: "Sáng Tạo", cv2_desc: "Kể câu chuyện thương hiệu độc bản.", cv3_title: "Chiến Lược", cv3_desc: "Định hướng nội dung dựa trên data.", cv4_title: "Đồng Hành", cv4_desc: "Sát cánh như một team in-house.", services_title: "Giải Pháp.", s1_desc: "Nghiên cứu thị trường, định vị concept kênh và xây dựng tuyến nội dung mang tính chiến lược dài hạn.", s2_desc: "Biến ý tưởng thành khung hình. Kịch bản sắc bén, quay dựng chuyên nghiệp và tối ưu hook thu hút người xem.", s3_desc: "Chăm sóc kênh toàn diện. Đăng tải tối ưu thuật toán, quản lý tương tác và báo cáo hiệu suất hàng tuần.", price_title: "Gói dịch vụ.", price_subtitle: "Minh bạch. Rõ ràng. Hiệu quả.", contact_title: "LET'S <br> <span class='italic text-brand-pink text-outline-none drop-shadow-lg font-serif font-normal'>CREATE.</span>" },
+            en: { cases_title: "Selected Projects.", cases_sub: "JAN Media Team projects", case_noh: "Hospitality content production · Photography · Video", case_dehera: "Video & photography · Multi-platform management", member_title: "Team member experience", nav_about: "About", nav_services: "Services", nav_showcase: "Work", nav_contact: "Contact", hero_word1: "JAN", hero_word2: "MEDIA", hero_word3: "TEAM.", hero_subtitle: "Digital Agency", hero_desc: "Comprehensive media solutions. Your brand's picture is painted by the new generation of creators.", about_label: "Creative Philosophy", mission_title: "\"Every content has its own rhythm.\"", about_desc_1: "In a fast-scrolling world, we create pauses. JAN Media Team doesn't produce industrial content; we forge original values.", about_desc_2: "We help your brand \"bloom\" at the right time, reach the right people, and turn attention into sustainable growth.", stat_2: "Videos Produced", stat_3: "Total Views", showcase_title: "Featured Work.", showcase_subtitle: "The rhythm of conversion", core_title: "Core Values.", core_subtitle: "The palette that makes our difference.", cv1_title: "Performance", cv1_desc: "Focusing on conversion rates and revenue.", cv2_title: "Creativity", cv2_desc: "Telling your brand's unique story.", cv3_title: "Strategy", cv3_desc: "Content direction based on data.", cv4_title: "Partnership", cv4_desc: "Working side-by-side like an in-house team.", services_title: "Solutions.", s1_desc: "Market research, channel concept positioning, and building long-term strategic content pipelines.", s2_desc: "Turning ideas into frames. Sharp scripts, professional shooting, and optimized hooks to attract viewers.", s3_desc: "Comprehensive channel care. Algorithm-optimized posting, engagement management, and weekly performance reports.", price_title: "Service Packages.", price_subtitle: "Transparent. Clear. Effective.", contact_title: "LET'S <br> <span class='italic text-brand-pink text-outline-none drop-shadow-lg font-serif font-normal'>CREATE.</span>" }
+        };
+
+        function setLang(lang) {
+            const btnVi = document.getElementById('btn-vi'); const btnEn = document.getElementById('btn-en');
+            btnVi.className = "opacity-50 hover:opacity-100 transition-all border-b border-transparent"; btnEn.className = "opacity-50 hover:opacity-100 transition-all border-b border-transparent";
+            if(lang === 'vi') btnVi.className = "border-b border-current pb-0.5 transition-all"; else btnEn.className = "border-b border-current pb-0.5 transition-all";
+            document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (translations[lang][key]) el.innerHTML = translations[lang][key]; });
+        }
+        window.onload = () => setLang(navigator.language.startsWith('en') ? 'en' : 'vi');
+    </script>
+</body>
+</html>
